@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · Portal IoT Chips</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h6v6H9z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Portal IoT Chips</div>
+        <div class="brand-sub">Gestão de chips e terminais de pagamento</div>
+      </div>
+    </div>
+
+    <h1>Entrar</h1>
+    <p class="muted">Acesse com seu usuário e senha.</p>
+
+    <form id="form-login" style="margin-top:20px">
+      <label>Usuário
+        <input name="login" autocomplete="username" required autofocus>
+      </label>
+      <label>Senha
+        <input name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <div id="erro" class="aviso erro hidden"></div>
+      <button class="btn" type="submit" style="justify-content:center;padding:10px">Entrar</button>
+    </form>
+
+    <div class="demo-hint">
+      <strong>Demonstração:</strong> admin / admin123 &nbsp;·&nbsp; operador / operador123
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dados = Object.fromEntries(new FormData(e.target));
+      const erro = document.getElementById("erro");
+      erro.classList.add("hidden");
+      try {
+        const r = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dados),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.erro || "Falha no login");
+        window.location.href = "/app";
+      } catch (err) {
+        erro.textContent = err.message;
+        erro.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

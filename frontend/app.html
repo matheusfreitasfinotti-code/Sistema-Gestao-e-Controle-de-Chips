@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal IoT Chips</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h6v6H9z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Portal IoT Chips</div>
+          <div class="brand-sub">Cliente: Xulis</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer">
+        <div id="usuario-nome" style="color:#fff;font-weight:600"></div>
+        <div id="usuario-perfil" class="perfil"></div>
+        <button class="btn-link" id="btn-sair" style="color:#8fd3c8;margin-top:8px">Sair</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="busca" placeholder="Buscar por nº de série ou ICCID…" autocomplete="off">
+          <div id="busca-resultados" class="busca-resultados hidden"></div>
+        </div>
+      </header>
+      <main class="content" id="conteudo"></main>
+    </div>
+  </div>
+
+  <div class="toast-area" id="toasts"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/telas/painel.js"></script>
+  <script src="/static/js/telas/terminais.js"></script>
+  <script src="/static/js/telas/chips.js"></script>
+  <script src="/static/js/telas/vinculos.js"></script>
+  <script src="/static/js/telas/movimentacoes.js"></script>
+  <script src="/static/js/telas/consumo.js"></script>
+  <script src="/static/js/telas/mapa.js"></script>
+  <script src="/static/js/telas/auditoria.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
