@@ -138,18 +138,3 @@ CSV (`;` ou `,`) ou XLSX com as colunas `ICCID`, `Competencia` (`12/2026` ou `20
 `Consumo_MB` (aceita vírgula decimal). Reimportar o mesmo mês **atualiza** os valores.
 Para integrar com a API da operadora no futuro, implemente `FonteAPIOperadora.ler()`.
 
----
-
-## Roteiro sugerido para a apresentação (≈ 5 min de demo)
-
-1. **Login** como `admin` → **Painel**: KPIs, 2 alertas (franquia 87% e chip sem consumo), chip sem terminal.
-2. **Chips IoT → Novo chip**: digite um ICCID com um dígito errado e mostre a validação ao vivo.
-3. **Painel → Vincular** o chip `…94431` ao terminal `1850-D195-00988`.
-4. **Terminais → 1850-D195-00988 → Movimentar → Na rua**, cliente *Farmácia Costa Azul*, sem coordenadas
-   → posição vem da torre.
-5. **Mapa**: os 3 terminais na rua com o raio da torre.
-6. **Consumo de dados → Importar** `dados_exemplo/consumo_dezembro_2026.csv` (tem uma linha com ICCID
-   não cadastrado para mostrar o tratamento de erro).
-7. **Vínculos**: histórico mostrando que o chip `…94423` já trocou de terminal.
-8. **Auditoria**: tudo o que foi feito, com usuário e antes/depois.
-9. Saia e entre como `operador`: tente cancelar um chip → bloqueado.
