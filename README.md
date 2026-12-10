@@ -133,12 +133,16 @@ log_auditoria N──1 usuario
 - Registros com histórico não são excluídos: usa-se o status (`descartado` / `cancelado`).
 
 
-Projeto desenvolvido pela dupla:
-
-- Matheus de Freitas Finotti
-- Eryck Segall
+### Importação de consumo
 
 CSV (`;` ou `,`) ou XLSX com as colunas `ICCID`, `Competencia` (`12/2026` ou `2026-12`) e
 `Consumo_MB` (aceita vírgula decimal). Reimportar o mesmo mês **atualiza** os valores.
 Para integrar com a API da operadora no futuro, implemente `FonteAPIOperadora.ler()`.
+
+
+
+### Projeto desenvolvido pela dupla:
+
+- Matheus de Freitas Finotti
+- Eryck Segall
 
